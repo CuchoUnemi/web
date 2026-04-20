@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios — Cucho Store</title>
+  <meta name="description" content="Conoce todos los servicios de Cucho Store: cortes, tintes, tratamientos capilares y manicure. Precios y detalles." />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      border-bottom: 1px solid var(--c-line);
+      background: linear-gradient(180deg, rgba(245,197,24,0.04) 0%, transparent 100%);
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: 64px;
+      letter-spacing: 0.05em;
+      color: var(--c-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-hero p {
+      font-size: 15px;
+      color: var(--c-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── CATÁLOGO ─────────────────────────────────── */
+    #catalogo {
+      padding: 4rem 2rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* <section> por categoría de servicio */
+    .service-category {
+      margin-bottom: 4rem;
+    }
+
+    .service-category h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      color: var(--c-accent);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--c-line);
+      text-align: left;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    /* <article> = cada ítem de servicio */
+    article.service-item {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color var(--transition);
+    }
+
+    article.service-item:hover { border-color: rgba(245,197,24,0.4); }
+
+    .item-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      color: var(--c-accent);
+    }
+
+    .item-body { flex: 1; }
+
+    article.service-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--c-text);
+      margin-bottom: 4px;
+    }
+
+    article.service-item p {
+      font-size: 12px;
+      color: var(--c-muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .item-price {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--c-accent2);
+    }
+
+    .item-duration {
+      font-size: 11px;
+      color: var(--c-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .item-duration svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* ── CTA RESERVA ──────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, #1a1200, #2d1f00);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      text-align: center;
+      margin: 0 2rem 4rem;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: 40px;
+      letter-spacing: 0.05em;
+      color: var(--c-accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-banner p {
+      font-size: 14px;
+      color: var(--c-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero h1 { font-size: 44px; }
+      .cta-banner { margin: 0 1rem 3rem; padding: 2rem 1.5rem; }
+      #catalogo { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header role="banner">
+    <div>
+      <a href="index.html" class="brand-name">CUCHO STORE</a>
+      <span class="brand-tagline">Tu estilo, tu tiempo</span>
+    </div>
+    <nav aria-label="Navegación principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html" aria-current="page">Servicios</a></li>
+        <li><a href="reservas.html">Reservar</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="reservas.html" class="btn-cta">Reserva ya</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="section-eyebrow" aria-hidden="true">Cucho Store</p>
+      <h1 id="page-title">NUESTROS SERVICIOS</h1>
+      <p>Todo lo que necesitas para lucir increíble, en un solo lugar.</p>
+    </section>
+
+    <!-- ✅ <main> contiene múltiples <section> temáticas -->
+    <div id="catalogo">
+
+      <!-- ✅ <section> por categoría, con h2 descriptivo -->
+      <section class="service-category" aria-labelledby="cat-cabello">
+        <h2 id="cat-cabello">CABELLO</h2>
+        <div class="service-list" role="list">
+
+          <article class="service-item" role="listitem">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3v18M6 3l3 3M6 3L3 6M18 3v18M18 3l3 3M18 3l-3 3M6 12h12"/>
+            </svg>
+            <div class="item-body">
+              <h3>Corte clásico</h3>
+              <p>Corte tradicional con acabado prolijo y definido.</p>
+              <div class="item-footer">
+                <span class="item-price">$15</span>
+                <span class="item-duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  30 min
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3v18M6 3l3 3M6 3L3 6M18 3v18M18 3l3 3M18 3l-3 3M6 12h12"/>
+            </svg>
+            <div class="item-body">
+              <h3>Corte moderno</h3>
+              <p>Diseño contemporáneo con técnicas de degradado y textura.</p>
+              <div class="item-footer">
+                <span class="item-price">$20</span>
+                <span class="item-duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  45 min
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+            </svg>
+            <div class="item-body">
+              <h3>Tinte completo</h3>
+              <p>Color profesional con productos premium, todas las tonalidades.</p>
+              <div class="item-footer">
+                <span class="item-price">$35</span>
+                <span class="item-duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  90 min
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+            </svg>
+            <div class="item-body">
+              <h3>Tratamiento capilar</h3>
+              <p>Hidratación y reparación profunda, nutrición desde la raíz.</p>
+              <div class="item-footer">
+                <span class="item-price">$25</span>
+                <span class="item-duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  60 min
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ✅ Segunda <section> categoría -->
+      <section class="service-category" aria-labelledby="cat-unas">
+        <h2 id="cat-unas">UNAS</h2>
+        <div class="service-list" role="list">
+
+          <article class="service-item" role="listitem">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div class="item-body">
+              <h3>Manicure tradicional</h3>
+              <p>Limpieza, forma y esmaltado con esmalte convencional.</p>
+              <div class="item-footer">
+                <span class="item-price">$10</span>
+                <span class="item-duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  30 min
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div class="item-body">
+              <h3>Manicure semipermanente</h3>
+              <p>Duración de 3 a 4 semanas. Amplia gama de colores disponibles.</p>
+              <div class="item-footer">
+                <span class="item-price">$18</span>
+                <span class="item-duration">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  45 min
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div><!-- /#catalogo -->
+
+    <!-- ✅ Banner CTA para ir a reservas -->
+    <aside class="cta-banner" aria-label="Llamado a la acción">
+      <h2>LISTO PARA RESERVAR</h2>
+      <p>Elige tu servicio y agenda tu turno en menos de 2 minutos.</p>
+      <a href="reservas.html" class="btn-cta">Ir a reservas</a>
+    </aside>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-name">CUCHO STORE</a>
+        <p>Tu estilo de confianza desde 2019.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <h4>Páginas</h4>
+        <ul role="list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="reservas.html">Reservar</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <address>
+          <a href="tel:+593990000000">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            +593 99 000 0000
+          </a>
+          <a href="mailto:hola@cuchostore.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hola@cuchostore.com
+          </a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Cucho Store. Todos los derechos reservados.</small>
+      <small>Hecho en Ecuador</small>
+    </div>
+  </footer>
+
+</body>
+</html>

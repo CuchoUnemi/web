@@ -1,0 +1,234 @@
+/* ================================================
+   CUCHO STORE — Estilos globales compartidos
+   Importado por todas las páginas del proyecto
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap');
+
+/* ── VARIABLES / DESIGN TOKENS ─────────────────── */
+:root {
+  --c-bg:        #0d0d0d;
+  --c-surface:   #161616;
+  --c-card:      #1e1e1e;
+  --c-accent:    #f5c518;
+  --c-accent2:   #e67e22;
+  --c-text:      #f0ece4;
+  --c-muted:     #8a8278;
+  --c-line:      rgba(245, 197, 24, 0.15);
+  --c-error:     #e74c3c;
+  --c-success:   #2ecc71;
+  --font-display:'Bebas Neue', sans-serif;
+  --font-body:   'Outfit', sans-serif;
+  --radius:      10px;
+  --radius-lg:   16px;
+  --transition:  0.2s ease;
+}
+
+/* ── RESET ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── SKIP LINK (accesibilidad) ──────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--c-accent);
+  color: #000;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 0 0 var(--radius) 0;
+  z-index: 9999;
+}
+.skip-link:focus { left: 0; }
+
+/* ── HEADER ─────────────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 13, 13, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-line);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: var(--c-accent);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand-tagline {
+  font-size: 11px;
+  color: var(--c-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: block;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+nav a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+
+nav a:hover,
+nav a[aria-current="page"] { color: var(--c-accent); }
+
+.btn-cta {
+  background: var(--c-accent);
+  color: #000;
+  padding: 8px 20px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: opacity var(--transition);
+  display: inline-block;
+}
+.btn-cta:hover { opacity: 0.85; color: #000; }
+
+/* ── FOOTER ─────────────────────────────────────── */
+footer {
+  background: #080808;
+  border-top: 1px solid var(--c-line);
+  padding: 3rem 2rem 2rem;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: var(--c-muted);
+  margin-top: 0.5rem;
+  max-width: 240px;
+}
+
+footer address {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--c-muted);
+  line-height: 2.2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+footer address a {
+  color: var(--c-muted);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color var(--transition);
+}
+
+footer address a:hover { color: var(--c-accent); }
+
+.footer-nav h4,
+.footer-contact h4 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin-bottom: 1rem;
+}
+
+.footer-nav ul { list-style: none; }
+.footer-nav li { margin-bottom: 8px; }
+.footer-nav a {
+  font-size: 13px;
+  color: var(--c-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.footer-nav a:hover { color: var(--c-text); }
+
+.footer-bottom {
+  border-top: 1px solid var(--c-line);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--c-muted);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── SECCIÓN GENÉRICA ───────────────────────────── */
+.section-eyebrow {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin-bottom: 0.75rem;
+}
+
+h2.section-title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  text-align: center;
+  letter-spacing: 0.05em;
+  margin-bottom: 2.5rem;
+  color: var(--c-text);
+}
+
+/* ── UTILIDADES ─────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ── RESPONSIVE GLOBAL ──────────────────────────── */
+@media (max-width: 768px) {
+  header { padding: 1rem; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; }
+}

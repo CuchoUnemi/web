@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto — Cucho Store</title>
+  <meta name="description" content="Contacta a Cucho Store en Guayaquil. Teléfono, correo y dirección. Horarios de atención." />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      padding: 3.5rem 2rem 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--c-line);
+      background: linear-gradient(180deg, rgba(245,197,24,0.04) 0%, transparent 100%);
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: 56px;
+      letter-spacing: 0.05em;
+      color: var(--c-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-hero p {
+      font-size: 14px;
+      color: var(--c-muted);
+    }
+
+    /* ── GRID CONTACTO ────────────────────────────── */
+    #contacto-section {
+      padding: 4rem 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ✅ <article> para cada método de contacto */
+    article.contact-card {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color var(--transition);
+    }
+
+    article.contact-card:hover { border-color: rgba(245,197,24,0.35); }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--c-accent);
+      flex-shrink: 0;
+    }
+
+    .contact-body h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--c-text);
+      margin-bottom: 6px;
+    }
+
+    .contact-body p {
+      font-size: 13px;
+      color: var(--c-muted);
+      line-height: 1.6;
+    }
+
+    .contact-body a {
+      color: var(--c-accent);
+      text-decoration: none;
+    }
+
+    .contact-body a:hover { text-decoration: underline; }
+
+    /* ── HORARIOS ─────────────────────────────────── */
+    .horarios-section {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .horarios-section h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.05em;
+      color: var(--c-text);
+      margin-bottom: 1.25rem;
+    }
+
+    .horarios-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .horarios-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .horarios-table td {
+      padding: 9px 0;
+      color: var(--c-muted);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .horarios-table td:last-child { color: var(--c-text); }
+
+    .badge-open {
+      display: inline-block;
+      background: rgba(46, 204, 113, 0.1);
+      color: var(--c-success);
+      border: 1px solid rgba(46,204,113,0.25);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      letter-spacing: 0.05em;
+      margin-left: 6px;
+    }
+
+    .badge-closed {
+      display: inline-block;
+      background: rgba(231, 76, 60, 0.08);
+      color: var(--c-error);
+      border: 1px solid rgba(231,76,60,0.2);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      letter-spacing: 0.05em;
+      margin-left: 6px;
+    }
+
+    /* ── CTA ──────────────────────────────────────── */
+    .contact-cta {
+      text-align: center;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, #1a1200, #2d1f00);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-lg);
+    }
+
+    .contact-cta h2 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      letter-spacing: 0.05em;
+      color: var(--c-accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-cta p {
+      font-size: 14px;
+      color: var(--c-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .page-hero h1 { font-size: 40px; }
+      #contacto-section { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header role="banner">
+    <div>
+      <a href="index.html" class="brand-name">CUCHO STORE</a>
+      <span class="brand-tagline">Tu estilo, tu tiempo</span>
+    </div>
+    <nav aria-label="Navegación principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="reservas.html">Reservar</a></li>
+        <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        <li><a href="reservas.html" class="btn-cta">Reserva ya</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="section-eyebrow" aria-hidden="true">Cucho Store</p>
+      <h1 id="page-title">CONTACTO</h1>
+      <p>Estamos para ayudarte. Encuéntranos por cualquiera de estos medios.</p>
+    </section>
+
+    <!-- ✅ <section> principal de contacto -->
+    <section id="contacto-section" aria-labelledby="contacto-heading">
+      <h2 class="section-title" id="contacto-heading" style="text-align:left;font-size:28px;margin-bottom:1.5rem;">MEDIOS DE CONTACTO</h2>
+
+      <div class="contact-grid">
+
+        <!-- ✅ <article> para teléfono -->
+        <article class="contact-card">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          <div class="contact-body">
+            <h3>Teléfono</h3>
+            <p>
+              <a href="tel:+593990000000">+593 99 000 0000</a><br/>
+              Llamadas y WhatsApp disponibles
+            </p>
+          </div>
+        </article>
+
+        <!-- ✅ <article> para correo -->
+        <article class="contact-card">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <div class="contact-body">
+            <h3>Correo electrónico</h3>
+            <p>
+              <a href="mailto:hola@cuchostore.com">hola@cuchostore.com</a><br/>
+              Respondemos en menos de 24 horas
+            </p>
+          </div>
+        </article>
+
+        <!-- ✅ <article> para dirección -->
+        <article class="contact-card">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <div class="contact-body">
+            <h3>Dirección</h3>
+            <!-- ✅ <address> dentro del article para la ubicación -->
+            <address>
+              <p>Guayaquil, Guayas<br/>Ecuador</p>
+            </address>
+          </div>
+        </article>
+
+        <!-- ✅ <article> para redes sociales -->
+        <article class="contact-card">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+          <div class="contact-body">
+            <h3>Redes sociales</h3>
+            <p>
+              <a href="#">@cuchostore</a> en Instagram<br/>
+              <a href="#">@cuchostore</a> en Facebook
+            </p>
+          </div>
+        </article>
+
+      </div><!-- /.contact-grid -->
+
+      <!-- ✅ Tabla de horarios como <section> independiente -->
+      <section class="horarios-section" aria-labelledby="horarios-title">
+        <h2 id="horarios-title">HORARIOS DE ATENCION</h2>
+        <table class="horarios-table" aria-label="Horarios de atención por día">
+          <thead>
+            <tr>
+              <th scope="col">Día</th>
+              <th scope="col">Horario</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lunes a viernes</td>
+              <td>9:00 AM — 7:00 PM <span class="badge-open">Abierto</span></td>
+            </tr>
+            <tr>
+              <td>Sábado</td>
+              <td>9:00 AM — 5:00 PM <span class="badge-open">Abierto</span></td>
+            </tr>
+            <tr>
+              <td>Domingo</td>
+              <td>Cerrado <span class="badge-closed">Cerrado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="contact-cta">
+        <h2>AGENDA TU TURNO</h2>
+        <p>Reserva en línea en menos de 2 minutos, sin llamadas ni esperas.</p>
+        <a href="reservas.html" class="btn-cta">Ir a reservas</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-name">CUCHO STORE</a>
+        <p>Tu estilo de confianza desde 2019.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <h4>Páginas</h4>
+        <ul role="list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="reservas.html">Reservar</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <address>
+          <a href="tel:+593990000000">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            +593 99 000 0000
+          </a>
+          <a href="mailto:hola@cuchostore.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hola@cuchostore.com
+          </a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Cucho Store. Todos los derechos reservados.</small>
+      <small>Hecho en Ecuador</small>
+    </div>
+  </footer>
+
+</body>
+</html>

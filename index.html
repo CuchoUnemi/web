@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cucho Store — Tu estilo, tu tiempo</title>
+  <meta name="description" content="Cucho Store, tu tienda de confianza en Guayaquil. Conoce nuestros servicios y reserva tu turno online." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- JSON-LD: identifica el negocio para Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Cucho Store",
+    "description": "Tienda de servicios con reservas en línea en Guayaquil.",
+    "url": "https://cuchostore.example.com",
+    "telephone": "+593-99-000-0000",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Guayaquil",
+      "addressRegion": "Guayas",
+      "addressCountry": "EC"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 88vh;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      padding: 5rem 3rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-copy::before {
+      content: 'CS';
+      position: absolute;
+      top: 3rem; left: 3rem;
+      font-family: var(--font-display);
+      font-size: 180px;
+      color: rgba(245, 197, 24, 0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 76px;
+      line-height: 1.0;
+      letter-spacing: 0.03em;
+      color: var(--c-text);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 mark {
+      background: none;
+      color: var(--c-accent);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--c-muted);
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      font-size: 13px;
+      color: var(--c-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--c-line);
+      padding-bottom: 2px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .btn-secondary:hover { color: var(--c-text); border-color: var(--c-text); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--c-line);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 36px;
+      color: var(--c-accent2);
+      line-height: 1;
+    }
+
+    .stat span { font-size: 12px; color: var(--c-muted); }
+
+    .hero-panel {
+      background: linear-gradient(135deg, #1a1200 0%, #2d1f00 50%, #1a1200 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid var(--c-line);
+    }
+
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg, transparent, transparent 18px,
+        rgba(245, 197, 24, 0.03) 18px,
+        rgba(245, 197, 24, 0.03) 19px
+      );
+    }
+
+    .panel-badge {
+      position: relative;
+      z-index: 2;
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 3rem;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .panel-badge .num {
+      font-family: var(--font-display);
+      font-size: 72px;
+      color: var(--c-accent);
+      line-height: 1;
+      display: block;
+    }
+
+    .panel-badge p {
+      font-size: 13px;
+      color: var(--c-muted);
+      margin-top: 6px;
+    }
+
+    .panel-badge small {
+      display: block;
+      margin-top: 1.5rem;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-accent2);
+    }
+
+    /* ── SERVICIOS ───────────────────────────────────── */
+    #servicios {
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--c-line);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* <article> = cada servicio es una entidad independiente */
+    article.service-card {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    article.service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--c-accent);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+
+    article.service-card:hover {
+      border-color: var(--c-accent);
+      transform: translateY(-3px);
+    }
+
+    article.service-card:hover::after { transform: scaleX(1); }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1rem;
+      color: var(--c-accent);
+    }
+
+    article.service-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--c-text);
+      margin-bottom: 6px;
+    }
+
+    article.service-card p {
+      font-size: 13px;
+      color: var(--c-muted);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .card-price {
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--c-accent2);
+    }
+
+    .card-arrow {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 18px;
+      height: 18px;
+      color: var(--c-muted);
+      opacity: 0;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    article.service-card:hover .card-arrow {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-panel { display: none; }
+      h1 { font-size: 52px; }
+      .hero-copy { padding: 3rem 1.5rem; }
+      #servicios { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ✅ <header> — cabecera del sitio -->
+  <header role="banner">
+    <div>
+      <a href="index.html" class="brand-name">CUCHO STORE</a>
+      <span class="brand-tagline">Tu estilo, tu tiempo</span>
+    </div>
+    <nav aria-label="Navegación principal">
+      <ul role="list">
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="reservas.html">Reservar</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="reservas.html" class="btn-cta">Reserva ya</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ <main> — contenido único principal -->
+  <main id="main-content">
+
+    <!-- ✅ <section> con aria-labelledby apuntando al h1 -->
+    <section class="hero" aria-labelledby="hero-heading">
+
+      <div class="hero-copy">
+        <p class="hero-label" aria-hidden="true">Cucho Store — Reservas Online</p>
+
+        <h1 id="hero-heading">
+          TU <mark>LOOK</mark><br>A UN CLIC
+        </h1>
+
+        <p class="hero-desc">
+          Reserva tu turno en Cucho Store en menos de 2 minutos.
+          Sin filas, sin esperas. Confirmación al instante en tu correo.
+        </p>
+
+        <div class="hero-actions">
+          <a href="reservas.html" class="btn-cta">Reservar ahora</a>
+          <a href="servicios.html" class="btn-secondary">Ver servicios</a>
+        </div>
+
+        <div class="hero-stats" role="list" aria-label="Estadísticas del negocio">
+          <div class="stat" role="listitem">
+            <strong>+1200</strong>
+            <span>clientes atendidos</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>4.9</strong>
+            <span>calificación</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>5 años</strong>
+            <span>de experiencia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel" aria-hidden="true">
+        <div class="panel-badge">
+          <span class="num">100%</span>
+          <p>confirmaciones al instante</p>
+          <small>Cucho Store · Est. 2019</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ✅ <section> de servicios destacados -->
+    <section id="servicios" aria-labelledby="servicios-heading">
+      <p class="section-eyebrow" aria-hidden="true">Lo que ofrecemos</p>
+      <h2 class="section-title" id="servicios-heading">SERVICIOS DESTACADOS</h2>
+
+      <div class="services-grid" role="list" aria-label="Servicios disponibles">
+
+        <!-- ✅ <article> — cada servicio es una entidad independiente y enlazable -->
+        <article class="service-card" role="listitem">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M6 3v18M6 3l3 3M6 3L3 6M18 3v18M18 3l3 3M18 3l-3 3M6 12h12"/>
+          </svg>
+          <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+          </svg>
+          <h3>Corte de cabello</h3>
+          <p>Corte clásico o moderno adaptado a tu estilo personal.</p>
+          <span class="card-price">desde $15</span>
+        </article>
+
+        <article class="service-card" role="listitem">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+          </svg>
+          <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+          </svg>
+          <h3>Tinte completo</h3>
+          <p>Color profesional con productos de primera calidad.</p>
+          <span class="card-price">desde $35</span>
+        </article>
+
+        <article class="service-card" role="listitem">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+          </svg>
+          <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+          </svg>
+          <h3>Tratamiento capilar</h3>
+          <p>Hidratación y reparación profunda para todo tipo de cabello.</p>
+          <span class="card-price">desde $25</span>
+        </article>
+
+        <article class="service-card" role="listitem">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+            <line x1="6" y1="1" x2="6" y2="4"/>
+            <line x1="10" y1="1" x2="10" y2="4"/>
+            <line x1="14" y1="1" x2="14" y2="4"/>
+          </svg>
+          <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+          </svg>
+          <h3>Manicure</h3>
+          <p>Esmaltado tradicional o semipermanente con acabado perfecto.</p>
+          <span class="card-price">desde $10</span>
+        </article>
+
+      </div>
+
+      <div style="text-align:center; margin-top: 2.5rem;">
+        <a href="servicios.html" class="btn-cta">Ver todos los servicios</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ✅ <footer> semántico -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-name">CUCHO STORE</a>
+        <p>Tu estilo de confianza desde 2019. Reservas online disponibles todos los días.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <h4>Páginas</h4>
+        <ul role="list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="reservas.html">Reservar</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- ✅ <address> para datos de contacto -->
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <address>
+          <a href="tel:+593990000000">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            +593 99 000 0000
+          </a>
+          <a href="mailto:hola@cuchostore.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hola@cuchostore.com
+          </a>
+          <span style="display:flex;align-items:center;gap:8px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Guayaquil, Guayas, Ecuador
+          </span>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <small>© 2026 Cucho Store. Todos los derechos reservados.</small>
+      <small>Hecho en Ecuador</small>
+    </div>
+  </footer>
+
+</body>
+</html>

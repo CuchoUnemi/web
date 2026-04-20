@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservar turno — Cucho Store</title>
+  <meta name="description" content="Reserva tu turno en Cucho Store. Elige servicio, fecha y hora. Confirmación inmediata." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- JSON-LD para la acción de reserva -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ReservationPackage",
+    "name": "Reserva de turno — Cucho Store",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Cucho Store"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── HERO DE PÁGINA ───────────────────────────── */
+    .page-hero {
+      padding: 3.5rem 2rem 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--c-line);
+      background: linear-gradient(180deg, rgba(245,197,24,0.04) 0%, transparent 100%);
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: 56px;
+      letter-spacing: 0.05em;
+      color: var(--c-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-hero p {
+      font-size: 14px;
+      color: var(--c-muted);
+    }
+
+    /* ── FORMULARIO ───────────────────────────────── */
+    #reservar {
+      padding: 4rem 2rem;
+    }
+
+    .form-layout {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* ── PANEL LATERAL ────────────────────────────── */
+    .form-sidebar {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      position: sticky;
+      top: 5rem;
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 1.1rem;
+    }
+
+    .info-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--c-accent2);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-item span {
+      font-size: 13px;
+      color: var(--c-muted);
+      line-height: 1.5;
+    }
+
+    .info-item strong { color: var(--c-text); }
+
+    .sidebar-divider {
+      border: none;
+      border-top: 1px solid var(--c-line);
+      margin: 1.25rem 0;
+    }
+
+    /* ── TARJETA FORMULARIO ───────────────────────── */
+    .form-card {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .form-card-header {
+      padding: 1.75rem 2rem 1.5rem;
+      border-bottom: 1px solid var(--c-line);
+      background: linear-gradient(90deg, rgba(245,197,24,0.06), transparent);
+    }
+
+    .form-card-header h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: var(--c-text);
+      margin-bottom: 4px;
+    }
+
+    .form-card-header p {
+      font-size: 13px;
+      color: var(--c-muted);
+    }
+
+    /*
+      ✅ <form method="POST" action="confirmacion.html">
+      En un servidor real, action apunta al endpoint backend.
+      Aquí usamos confirmacion.html para demo de redirección.
+    */
+    form#booking-form {
+      padding: 1.75rem 2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1.5rem;
+    }
+
+    /* ── CAMPO ────────────────────────────────────── */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    /*
+      ✅ <label for="id"> — vinculado obligatoriamente a su input
+      Permite clic en el label para activar el input
+      y es requerido para lectores de pantalla
+    */
+    label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+    }
+
+    label .req {
+      color: var(--c-accent);
+      margin-left: 3px;
+    }
+
+    /*
+      ✅ 4 tipos de input diferentes:
+         1. type="text"   → nombre
+         2. type="email"  → correo
+         3. type="tel"    → teléfono
+         4. type="date"   → fecha
+         + <select>       → servicio y hora
+         + <textarea>     → comentarios
+    */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      background: var(--c-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--c-text);
+      outline: none;
+      width: 100%;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder { color: #333; }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--c-accent);
+      box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.1);
+    }
+
+    /* Estado de error accesible */
+    input[aria-invalid="true"],
+    select[aria-invalid="true"],
+    textarea[aria-invalid="true"] {
+      border-color: var(--c-error);
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+    }
+
+    .select-wrap { position: relative; }
+
+    .select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--c-muted);
+      pointer-events: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Pista de ayuda bajo el campo */
+    .field-hint {
+      font-size: 11px;
+      color: var(--c-muted);
+    }
+
+    /* ✅ role="alert" — el error se anuncia al activarse en screen readers */
+    .field-error {
+      font-size: 11px;
+      color: var(--c-error);
+      display: none;
+    }
+
+    /* ── CHECKBOX TÉRMINOS ────────────────────────── */
+    .checkbox-wrap {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 0.25rem;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--c-accent);
+      cursor: pointer;
+    }
+
+    .checkbox-wrap label {
+      font-size: 12px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--c-muted);
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .checkbox-wrap label a {
+      color: var(--c-accent);
+      text-decoration: none;
+    }
+
+    .checkbox-wrap label a:hover { text-decoration: underline; }
+
+    /* ── SUBMIT ───────────────────────────────────── */
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.25rem;
+      gap: 1rem;
+    }
+
+    .form-secure {
+      font-size: 11px;
+      color: var(--c-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-secure svg {
+      width: 13px;
+      height: 13px;
+      color: var(--c-accent2);
+    }
+
+    /* ✅ <button type="submit"> — semánticamente correcto */
+    button[type="submit"] {
+      background: var(--c-accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 32px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: opacity var(--transition), transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    button[type="submit"]:hover { opacity: 0.88; }
+    button[type="submit"]:active { transform: scale(0.98); }
+
+    button[type="submit"]:disabled {
+      background: #333;
+      color: #555;
+      cursor: not-allowed;
+    }
+
+    /* ── ERROR GLOBAL ─────────────────────────────── */
+    #form-global-error {
+      grid-column: 1 / -1;
+      background: rgba(231, 76, 60, 0.08);
+      border: 1px solid rgba(231, 76, 60, 0.25);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 13px;
+      color: var(--c-error);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #form-global-error svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 768px) {
+      .form-layout { grid-template-columns: 1fr; }
+      .form-sidebar { position: static; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: 1; }
+      form#booking-form { padding: 1.5rem; }
+      .form-card-header { padding: 1.5rem; }
+      .form-actions { flex-direction: column-reverse; align-items: stretch; }
+      #reservar { padding: 2rem 1rem; }
+      .page-hero h1 { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header role="banner">
+    <div>
+      <a href="index.html" class="brand-name">CUCHO STORE</a>
+      <span class="brand-tagline">Tu estilo, tu tiempo</span>
+    </div>
+    <nav aria-label="Navegación principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="reservas.html" aria-current="page">Reservar</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="reservas.html" class="btn-cta">Reserva ya</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ <main> único por página -->
+  <main id="main-content">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="section-eyebrow" aria-hidden="true">Cucho Store</p>
+      <h1 id="page-title">RESERVA TU TURNO</h1>
+      <p>Completa el formulario y recibe tu confirmación al instante.</p>
+    </section>
+
+    <!-- ✅ <section> del formulario con aria-labelledby -->
+    <section id="reservar" aria-labelledby="form-title">
+
+      <div class="form-layout">
+
+        <!-- Panel lateral informativo -->
+        <aside class="form-sidebar" aria-label="Información de la reserva">
+          <p class="sidebar-title">Antes de reservar</p>
+
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Atención <strong>Lun – Sáb</strong><br>de 9:00 AM a 7:00 PM</span>
+          </div>
+
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>Confirmación enviada a tu <strong>correo</strong> automáticamente</span>
+          </div>
+
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Cancela sin costo hasta <strong>24hs antes</strong></span>
+          </div>
+
+          <hr class="sidebar-divider" />
+
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Guayaquil, Guayas<br>Ecuador</span>
+          </div>
+
+          <div class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <span>+593 99 000 0000</span>
+          </div>
+        </aside>
+
+        <!-- Formulario principal -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 id="form-title">Datos de tu reserva</h2>
+            <p>Los campos con <strong style="color:var(--c-accent)">*</strong> son obligatorios</p>
+          </div>
+
+          <!--
+            ✅ method="POST" — envía datos en el cuerpo HTTP (seguro)
+            ✅ action="confirmacion.html" — redirige a la página de confirmación
+               En producción: action="/api/reservas" o la ruta del backend.
+            ✅ novalidate — desactiva tooltip nativo para usar nuestra validación JS accesible
+          -->
+          <form
+            id="booking-form"
+            method="POST"
+            action="confirmacion.html"
+            novalidate
+            autocomplete="on"
+            aria-describedby="form-desc">
+
+            <!-- Descripción oculta para screen readers -->
+            <p id="form-desc" class="sr-only">
+              Formulario de reserva de turno en Cucho Store.
+              Completa nombre, correo, teléfono, servicio, fecha y hora.
+            </p>
+
+            <!-- Campo oculto CSRF -->
+            <input type="hidden" name="_csrf" value="TOKEN_CSRF_SERVER_SIDE" />
+
+            <div class="form-grid">
+
+              <!--
+                ✅ INPUT 1: type="text"
+                   minlength + maxlength + required + autocomplete
+              -->
+              <div class="field">
+                <label for="nombre">
+                  Nombre completo <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  autocomplete="name"
+                  placeholder="Ej. Juan Pérez"
+                  required
+                  minlength="3"
+                  maxlength="60"
+                  aria-required="true"
+                  aria-describedby="nombre-error"
+                  aria-invalid="false"
+                />
+                <span id="nombre-error" class="field-error" role="alert" aria-live="polite"></span>
+                <span class="field-hint">Entre 3 y 60 caracteres</span>
+              </div>
+
+              <!--
+                ✅ INPUT 2: type="email"
+                   Validación de formato de email integrada en el browser
+              -->
+              <div class="field">
+                <label for="email">
+                  Correo electrónico <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="tu@correo.com"
+                  required
+                  maxlength="100"
+                  aria-required="true"
+                  aria-describedby="email-error email-hint"
+                  aria-invalid="false"
+                />
+                <span id="email-error" class="field-error" role="alert" aria-live="polite"></span>
+                <span id="email-hint" class="field-hint">Recibirás la confirmación aquí</span>
+              </div>
+
+              <!--
+                ✅ INPUT 3: type="tel"
+                   pattern para formato, minlength + maxlength
+              -->
+              <div class="field">
+                <label for="telefono">
+                  Teléfono <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  autocomplete="tel"
+                  placeholder="+593 99 000 0000"
+                  required
+                  minlength="7"
+                  maxlength="20"
+                  pattern="[\+]?[0-9\s\-]+"
+                  aria-required="true"
+                  aria-describedby="telefono-error"
+                  aria-invalid="false"
+                />
+                <span id="telefono-error" class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- SELECT: Servicio -->
+              <div class="field">
+                <label for="servicio">
+                  Servicio <span class="req" aria-hidden="true">*</span>
+                </label>
+                <div class="select-wrap">
+                  <select
+                    id="servicio"
+                    name="servicio"
+                    required
+                    aria-required="true"
+                    aria-describedby="servicio-error"
+                    aria-invalid="false">
+                    <option value="" disabled selected>Selecciona un servicio</option>
+                    <optgroup label="Cabello">
+                      <option value="corte-clasico">Corte clásico — $15</option>
+                      <option value="corte-moderno">Corte moderno — $20</option>
+                      <option value="tinte-completo">Tinte completo — $35</option>
+                      <option value="tratamiento-capilar">Tratamiento capilar — $25</option>
+                    </optgroup>
+                    <optgroup label="Unas">
+                      <option value="manicure-tradicional">Manicure tradicional — $10</option>
+                      <option value="manicure-semi">Manicure semipermanente — $18</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <span id="servicio-error" class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!--
+                ✅ INPUT 4: type="date"
+                   min dinámico (hoy) asignado por JS
+              -->
+              <div class="field">
+                <label for="fecha">
+                  Fecha deseada <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="fecha"
+                  name="fecha"
+                  required
+                  aria-required="true"
+                  aria-describedby="fecha-error fecha-hint"
+                  aria-invalid="false"
+                />
+                <span id="fecha-error" class="field-error" role="alert" aria-live="polite"></span>
+                <span id="fecha-hint" class="field-hint">A partir de hoy</span>
+              </div>
+
+              <!-- SELECT: Hora con optgroup -->
+              <div class="field">
+                <label for="hora">
+                  Hora preferida <span class="req" aria-hidden="true">*</span>
+                </label>
+                <div class="select-wrap">
+                  <select
+                    id="hora"
+                    name="hora"
+                    required
+                    aria-required="true"
+                    aria-describedby="hora-error"
+                    aria-invalid="false">
+                    <option value="" disabled selected>Selecciona una hora</option>
+                    <optgroup label="Manana">
+                      <option value="09:00">9:00 AM</option>
+                      <option value="10:00">10:00 AM</option>
+                      <option value="11:00">11:00 AM</option>
+                    </optgroup>
+                    <optgroup label="Tarde">
+                      <option value="14:00">2:00 PM</option>
+                      <option value="15:00">3:00 PM</option>
+                      <option value="16:00">4:00 PM</option>
+                      <option value="17:00">5:00 PM</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <span id="hora-error" class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- TEXTAREA: Comentarios (opcional) -->
+              <div class="field full">
+                <label for="comentarios">
+                  Comentarios
+                  <span style="color:var(--c-muted);font-weight:400;text-transform:none;letter-spacing:0"> — opcional</span>
+                </label>
+                <textarea
+                  id="comentarios"
+                  name="comentarios"
+                  maxlength="300"
+                  placeholder="Ej. Tengo el cabello muy largo, alergias a productos, etc."
+                  aria-describedby="comentarios-count"
+                ></textarea>
+                <span id="comentarios-count" class="field-hint">0 / 300 caracteres</span>
+              </div>
+
+              <!-- CHECKBOX: Términos -->
+              <div class="checkbox-wrap">
+                <input
+                  type="checkbox"
+                  id="terminos"
+                  name="terminos"
+                  value="aceptado"
+                  required
+                  aria-required="true"
+                  aria-describedby="terminos-error"
+                />
+                <label for="terminos">
+                  Acepto los
+                  <a href="#" target="_blank" rel="noopener">Términos y Condiciones</a>
+                  y la
+                  <a href="#" target="_blank" rel="noopener">Política de Privacidad</a>
+                </label>
+              </div>
+              <span id="terminos-error" class="field-error" style="grid-column:1/-1" role="alert" aria-live="polite"></span>
+
+              <!-- Error global del formulario -->
+              <div id="form-global-error" role="alert" aria-live="assertive">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="global-error-msg">Corrige los errores antes de continuar.</span>
+              </div>
+
+              <!-- Botón submit y seguridad -->
+              <div class="form-actions">
+                <div class="form-secure">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+                  </svg>
+                  Datos cifrados con SSL
+                </div>
+                <button type="submit" id="btn-submit">
+                  Confirmar reserva
+                </button>
+              </div>
+
+            </div><!-- /.form-grid -->
+          </form>
+        </div><!-- /.form-card -->
+
+      </div><!-- /.form-layout -->
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-name">CUCHO STORE</a>
+        <p>Tu estilo de confianza desde 2019.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <h4>Páginas</h4>
+        <ul role="list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="reservas.html">Reservar</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <address>
+          <a href="tel:+593990000000">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            +593 99 000 0000
+          </a>
+          <a href="mailto:hola@cuchostore.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hola@cuchostore.com
+          </a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Cucho Store. Todos los derechos reservados.</small>
+      <small>Hecho en Ecuador</small>
+    </div>
+  </footer>
+
+  <script>
+    /* ── FECHA MÍNIMA: hoy ──────────────────────────── */
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('fecha').min = today;
+
+    /* ── CONTADOR TEXTAREA ───────────────────────────── */
+    const ta = document.getElementById('comentarios');
+    const ct = document.getElementById('comentarios-count');
+    ta.addEventListener('input', () => {
+      ct.textContent = `${ta.value.length} / 300 caracteres`;
+    });
+
+    /* ── REGLAS DE VALIDACIÓN ────────────────────────── */
+    const rules = [
+      {
+        id: 'nombre', errId: 'nombre-error',
+        check: v => v.trim().length >= 3 && v.trim().length <= 60,
+        msg: 'El nombre debe tener entre 3 y 60 caracteres.'
+      },
+      {
+        id: 'email', errId: 'email-error',
+        check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+        msg: 'Ingresa un correo electrónico válido.'
+      },
+      {
+        id: 'telefono', errId: 'telefono-error',
+        check: v => /^[\+]?[\d\s\-]{7,20}$/.test(v.trim()),
+        msg: 'Ingresa un teléfono válido (mín. 7 dígitos).'
+      },
+      {
+        id: 'servicio', errId: 'servicio-error',
+        check: v => v !== '',
+        msg: 'Por favor selecciona un servicio.'
+      },
+      {
+        id: 'fecha', errId: 'fecha-error',
+        check: v => v !== '' && v >= today,
+        msg: 'Selecciona una fecha válida (hoy o posterior).'
+      },
+      {
+        id: 'hora', errId: 'hora-error',
+        check: v => v !== '',
+        msg: 'Por favor selecciona una hora.'
+      },
+      {
+        id: 'terminos', errId: 'terminos-error',
+        check: (v, el) => el.checked,
+        msg: 'Debes aceptar los términos y condiciones.'
+      },
+    ];
+
+    /* ── VALIDACIÓN EN BLUR (al salir del campo) ─────── */
+    rules.forEach(rule => {
+      const el = document.getElementById(rule.id);
+      el.addEventListener('blur', () => {
+        const err = document.getElementById(rule.errId);
+        const ok  = rule.check(el.value, el);
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        err.textContent  = ok ? '' : rule.msg;
+        err.style.display = ok ? 'none' : 'block';
+      });
+    });
+
+    /* ── SUBMIT ─────────────────────────────────────────
+       Al enviar: valida todos los campos.
+       Si hay errores: muestra mensajes y mueve el foco.
+       Si todo está OK: guarda datos en sessionStorage
+       y deja que el form redirija a confirmacion.html
+    ─────────────────────────────────────────────────── */
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let firstError = null;
+      let allOk = true;
+
+      rules.forEach(rule => {
+        const el  = document.getElementById(rule.id);
+        const err = document.getElementById(rule.errId);
+        const ok  = rule.check(el.value, el);
+
+        if (!ok) {
+          el.setAttribute('aria-invalid', 'true');
+          err.textContent = rule.msg;
+          err.style.display = 'block';
+          if (!firstError) firstError = el;
+          allOk = false;
+        } else {
+          el.setAttribute('aria-invalid', 'false');
+          err.textContent = '';
+          err.style.display = 'none';
+        }
+      });
+
+      /* Si hay errores: mostrar banner global y enfocar primer error */
+      const globalErr = document.getElementById('form-global-error');
+      if (!allOk) {
+        globalErr.style.display = 'flex';
+        if (firstError) firstError.focus();
+        return;
+      }
+
+      globalErr.style.display = 'none';
+
+      /* Guardar datos para mostrarlos en la página de confirmación */
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData.entries());
+
+      /* sessionStorage: datos disponibles solo en la sesión del browser */
+      sessionStorage.setItem('reserva', JSON.stringify(data));
+
+      /* Redirigir a la página de confirmación */
+      window.location.href = 'confirmacion.html';
+    });
+  </script>
+
+</body>
+</html>

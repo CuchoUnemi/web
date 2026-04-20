@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva confirmada — Cucho Store</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .confirm-page {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .confirm-card {
+      background: var(--c-card);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Icono de check animado */
+    .check-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(46, 204, 113, 0.1);
+      border: 2px solid rgba(46, 204, 113, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.75rem;
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      0%   { transform: scale(0.6); opacity: 0; }
+      80%  { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .check-circle svg {
+      width: 36px;
+      height: 36px;
+      color: var(--c-success);
+    }
+
+    .confirm-card h1 {
+      font-family: var(--font-display);
+      font-size: 40px;
+      letter-spacing: 0.05em;
+      color: var(--c-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .confirm-card > p {
+      font-size: 14px;
+      color: var(--c-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Tabla de resumen de la reserva */
+    .reserva-resumen {
+      background: var(--c-bg);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .resumen-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: 1rem;
+    }
+
+    .resumen-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 13px;
+    }
+
+    .resumen-row:last-child { border-bottom: none; }
+
+    .resumen-row dt {
+      color: var(--c-muted);
+      font-weight: 400;
+    }
+
+    .resumen-row dd {
+      color: var(--c-text);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .btn-home {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity var(--transition);
+    }
+
+    .btn-home.primary {
+      background: var(--c-accent);
+      color: #000;
+    }
+
+    .btn-home.secondary {
+      border: 1px solid var(--c-line);
+      color: var(--c-muted);
+    }
+
+    .btn-home:hover { opacity: 0.85; }
+
+    .no-data-msg {
+      font-size: 14px;
+      color: var(--c-muted);
+      padding: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      .confirm-card { padding: 2rem 1.5rem; }
+      .confirm-card h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header role="banner">
+    <div>
+      <a href="index.html" class="brand-name">CUCHO STORE</a>
+      <span class="brand-tagline">Tu estilo, tu tiempo</span>
+    </div>
+    <nav aria-label="Navegación principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="reservas.html">Reservar</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ <main> con el mensaje de confirmación -->
+  <main id="main-content">
+    <div class="confirm-page">
+
+      <article class="confirm-card" aria-labelledby="confirm-title">
+
+        <div class="check-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+
+        <h1 id="confirm-title">RESERVA CONFIRMADA</h1>
+        <p>Hemos recibido tu solicitud. Revisa tu correo para los detalles.</p>
+
+        <!-- Resumen de la reserva, llenado por JS desde sessionStorage -->
+        <section class="reserva-resumen" aria-labelledby="resumen-title">
+          <p class="resumen-title" id="resumen-title">Resumen de tu reserva</p>
+          <dl id="resumen-lista">
+            <!-- Se llena dinámicamente -->
+          </dl>
+        </section>
+
+        <nav class="confirm-actions" aria-label="Acciones posteriores a la reserva">
+          <a href="index.html" class="btn-home primary">Volver al inicio</a>
+          <a href="reservas.html" class="btn-home secondary">Hacer otra reserva</a>
+        </nav>
+
+      </article>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-name">CUCHO STORE</a>
+        <p>Tu estilo de confianza desde 2019.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <h4>Páginas</h4>
+        <ul role="list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="reservas.html">Reservar</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <address>
+          <a href="tel:+593990000000">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            +593 99 000 0000
+          </a>
+          <a href="mailto:hola@cuchostore.com">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hola@cuchostore.com
+          </a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Cucho Store. Todos los derechos reservados.</small>
+      <small>Hecho en Ecuador</small>
+    </div>
+  </footer>
+
+  <script>
+    /* Leer datos guardados desde reservas.html */
+    const raw = sessionStorage.getItem('reserva');
+    const lista = document.getElementById('resumen-lista');
+
+    const labels = {
+      nombre:    'Nombre',
+      email:     'Correo',
+      telefono:  'Teléfono',
+      servicio:  'Servicio',
+      fecha:     'Fecha',
+      hora:      'Hora',
+    };
+
+    const servicioNombres = {
+      'corte-clasico':          'Corte clásico',
+      'corte-moderno':          'Corte moderno',
+      'tinte-completo':         'Tinte completo',
+      'tratamiento-capilar':    'Tratamiento capilar',
+      'manicure-tradicional':   'Manicure tradicional',
+      'manicure-semi':          'Manicure semipermanente',
+    };
+
+    if (raw) {
+      const data = JSON.parse(raw);
+      let html = '';
+
+      Object.entries(labels).forEach(([key, label]) => {
+        if (data[key]) {
+          let val = data[key];
+          if (key === 'servicio') val = servicioNombres[val] || val;
+          if (key === 'hora') val = val + ' hs';
+          html += `
+            <div class="resumen-row">
+              <dt>${label}</dt>
+              <dd>${val}</dd>
+            </div>`;
+        }
+      });
+
+      lista.innerHTML = html;
+      sessionStorage.removeItem('reserva'); /* limpiar después de mostrar */
+    } else {
+      lista.innerHTML = '<p class="no-data-msg">No se encontraron datos de reserva.</p>';
+    }
+  </script>
+
+</body>
+</html>
